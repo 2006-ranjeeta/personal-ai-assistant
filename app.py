@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from models.schemas import ChatRequest
 from core.router import route_message
+pending_action = None
+
 
 app = FastAPI()
 

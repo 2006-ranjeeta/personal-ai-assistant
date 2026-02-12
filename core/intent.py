@@ -9,9 +9,10 @@ def detect_intent(message: str) -> Tuple[str, float]:
     msg = message.lower()
 
     intents = {
-        "OPEN_DESKTOP": ["desktop"],
-        "OPEN_DOWNLOADS": ["download"],
-        "OPEN_DOCUMENTS": ["document"],
+        "OPEN_DESKTOP": ["desktop", "desk"],
+        "OPEN_DOWNLOADS": ["downloads", "download"],
+        "OPEN_DOCUMENTS": ["documents", "document"],
+
         "OPEN_HOME": ["home"],
         "GET_TIME": ["time"],
         "GET_DATE": ["date"],
@@ -27,7 +28,7 @@ def detect_intent(message: str) -> Tuple[str, float]:
             continue
 
         matches = sum(1 for kw in keywords if kw in msg)
-        confidence = matches / len(keywords)
+        confidence = matches / max(len(keywords),1)
 
         if confidence > best_score:
             best_score = confidence
