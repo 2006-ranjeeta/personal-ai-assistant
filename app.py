@@ -2,11 +2,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from models.schemas import ChatRequest
 from core.router import route_message
-pending_action = None
+from core.memory import MemoryManager
+
 
 
 app = FastAPI()
-
+memory_manager = MemoryManager()
 # ---- CORS ----
 app.add_middleware(
     CORSMiddleware,
@@ -16,23 +17,25 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ---- MEMORY (TEMP: will improve later) ----
-memory = []
+
 
 # ---- CHAT ENDPOINT ----
 @app.post("/chat")
 def chat(request: ChatRequest):
     user_message = request.message
 
-    memory.append(user_message)
+    # Store user message
+    memory_manager.add_user_message(user_message)
 
-    reply = route_message(user_message)
+    # Route message
+    reply = route_message(user_message, memory_manager)
 
-    memory.append(reply)
+    # Store assistant reply
+    memory_manager.add_assistant_message(reply)
 
     return {
         "reply": reply,
-        "memory_size": len(memory)
+        "memory_size": len(memory_manager.get_history())
     }
 
 # ---- ROOT ----

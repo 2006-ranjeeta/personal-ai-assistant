@@ -17,6 +17,8 @@ def detect_intent(message: str) -> Tuple[str, float]:
         "GET_TIME": ["time"],
         "GET_DATE": ["date"],
         "SYSTEM_INFO": ["os", "system"],
+        "GET_LAST_MESSAGE": ["last message", "previous message", "what did i say"],
+        "GREET": ["hello", "hi", "hey"],
         "UNKNOWN": []
     }
 
